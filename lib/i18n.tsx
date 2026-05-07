@@ -38,6 +38,17 @@ type Dictionary = {
     rooms: string;
     notes: string;
   };
+  cost: {
+    heading: string;
+    total: string;
+    perUnit: string;
+    perM2: string;
+    breakdown: string;
+    generalFinishing: string;
+    disclaimer: string;
+    rates: string;
+    rateLabel: Record<string, string>;
+  };
   elementTypes: {
     wall: string;
     door: string;
@@ -101,6 +112,25 @@ const en: Dictionary = {
     by: "Demo by",
     use: "Use case: AI-assisted construction takeoffs.",
   },
+  cost: {
+    heading: "Cost estimation",
+    total: "Estimated total",
+    perUnit: "Per unit",
+    perM2: "Per m²",
+    breakdown: "Breakdown",
+    generalFinishing: "General finishing",
+    disclaimer:
+      "Preliminary estimate based on average US construction rates. Edit the unit costs below to match your market and crew.",
+    rates: "Unit costs",
+    rateLabel: {
+      door: "Door (each)",
+      window: "Window (each)",
+      fixture: "Fixture (each)",
+      stair: "Stair (each)",
+      column: "Column (each)",
+      perM2: "Finishing per m²",
+    },
+  },
 };
 
 const es: Dictionary = {
@@ -149,6 +179,25 @@ const es: Dictionary = {
   footer: {
     by: "Demo por",
     use: "Caso de uso: takeoffs de construcción asistidos por IA.",
+  },
+  cost: {
+    heading: "Estimación de costo",
+    total: "Total estimado",
+    perUnit: "Por unidad",
+    perM2: "Por m²",
+    breakdown: "Desglose",
+    generalFinishing: "Acabados generales",
+    disclaimer:
+      "Estimado preliminar basado en costos promedio de construcción en EE.UU. Ajusta los costos unitarios para que coincidan con tu mercado y equipo.",
+    rates: "Costos unitarios",
+    rateLabel: {
+      door: "Puerta (c/u)",
+      window: "Ventana (c/u)",
+      fixture: "Instalación (c/u)",
+      stair: "Escalera (c/u)",
+      column: "Columna (c/u)",
+      perM2: "Acabados por m²",
+    },
   },
 };
 

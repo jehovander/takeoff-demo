@@ -3,6 +3,7 @@
 import { Download, Ruler, Hash, Building2, FileText } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import type { TakeoffResult, ElementType } from "@/lib/types";
+import CostEstimation from "./CostEstimation";
 
 const TYPE_COLORS: Record<ElementType, string> = {
   wall: "bg-violet-500/15 text-violet-300 border-violet-500/30",
@@ -139,6 +140,8 @@ export default function ResultsPanel({ result }: Props) {
           </div>
         </div>
       )}
+
+      <CostEstimation result={result} />
 
       {result.notes && (
         <div className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-lg text-sm text-amber-200/80">
