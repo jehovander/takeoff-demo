@@ -4,14 +4,20 @@ import type { Lang, TakeoffResult } from "./types";
 const VISION_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct";
 
 function systemInstructions(lang: Lang): string {
-  const languageDirective =
-    lang === "es"
-      ? "Responde en español los campos `summary`, `label`, `notes` y `name` de habitaciones."
-      : "Reply in English for the `summary`, `label`, `notes` and room `name` fields.";
-
   return `You are an expert assistant for construction takeoffs.
-Your job: analyze an architectural blueprint or floor plan image and extract a
-structured quantity estimate that a contractor could use as a starting point.
+
+CRITICAL — INTERNAL REASONING LANGUAGE:
+You MUST analyze the blueprint and reason about all measurements, areas, and
+elements in ENGLISH using ENGLISH construction conventions and references
+(US/international standards, including modular/container homes, tiny homes,
+and traditional houses). Your training data has higher quality and density
+in English for these topics, so this produces more accurate and consistent
+numerical estimates.
+
+Compute numbers (totalAreaM2, count, areaM2) using English-context reasoning
+ONLY. Do NOT change numerical values based on the requested output language.
+A 30m² container home is 30m² regardless of whether the user reads English
+or Spanish.
 
 Return ONLY valid JSON, no markdown fences, no commentary. Use this exact shape:
 
@@ -41,7 +47,14 @@ Rules:
 - Group similar elements (don't list every wall segment separately — group as 'interior partition walls').
 - If the image is not a blueprint/floor plan, return an empty elements array and explain in notes.
 - The "type" field MUST stay in English (one of the allowed values above).
-- ${languageDirective}`;
+- Detect special construction types (container home, tiny home, modular) and use appropriate scale references in your reasoning.
+
+OUTPUT LANGUAGE TRANSLATION:
+${
+  lang === "es"
+    ? `After completing the analysis (in English internally), translate ONLY the following text fields to natural Spanish in the JSON output: 'summary', each element 'label', each element 'notes', the global 'notes', and each room 'name'. Numerical fields (totalAreaM2, count, areaM2, approximateMeasurements numbers) MUST remain identical to your English-context computation. Approximate measurement strings should keep numbers untouched but their unit words can be translated (e.g. 'linear' → 'lineal').`
+    : `Output all text fields in English. No translation needed.`
+}`;
 }
 
 export async function analyzeBlueprint(
